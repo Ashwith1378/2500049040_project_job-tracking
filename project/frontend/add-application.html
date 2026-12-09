@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Add a new job application or update an existing one in JobTrackr.">
+  <title>Add Job Application — JobTrackr</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">📋</div>
+        <span class="logo-text">JobTrackr</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Overview</div>
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="applications.html" class="nav-link">
+            <span class="nav-icon">📁</span>
+            <span>Applications</span>
+          </a>
+          <a href="add-application.html" class="nav-link">
+            <span class="nav-icon">➕</span>
+            <span>Add Application</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Management</div>
+          <a href="interviews.html" class="nav-link">
+            <span class="nav-icon">🎯</span>
+            <span>Interviews</span>
+          </a>
+          <a href="reminders.html" class="nav-link">
+            <span class="nav-icon">🔔</span>
+            <span>Reminders</span>
+          </a>
+          <a href="analytics.html" class="nav-link">
+            <span class="nav-icon">📈</span>
+            <span>Analytics</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user" id="userMenuBtn">
+          <div class="user-avatar">A</div>
+          <div class="user-info">
+            <div class="user-name">Alex Morgan</div>
+            <div class="user-email">alex@example.com</div>
+          </div>
+          <button id="logoutBtn" class="btn btn-icon btn-ghost" title="Log Out" style="margin-left:auto;">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+          <div>
+            <h1 class="page-title" id="pageHeading">Add Job Application</h1>
+            <div class="page-breadcrumb">
+              <a href="applications.html" style="color:var(--clr-text-muted);">Applications</a> / <span id="breadcrumbAction">New</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-right">
+          <a href="applications.html" class="btn btn-secondary btn-sm">Cancel</a>
+        </div>
+      </header>
+
+      <!-- Page Body Content -->
+      <div class="page-content" style="max-width: 900px; margin: 0 auto;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title" id="formCardTitle">Application Information</h3>
+              <p class="card-subtitle">Fill in the role details to keep your tracking up to date.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <form id="applicationForm" novalidate>
+              <!-- Section 1: Role Information -->
+              <h4 style="font-size: var(--fs-md); font-weight: var(--fw-semibold); color: var(--clr-primary-light); margin-bottom: var(--sp-4);">
+                1. Role & Company Details
+              </h4>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="company">Company Name <span class="required">*</span></label>
+                  <input type="text" class="form-control" id="company" name="company" placeholder="e.g. Acme Corp" required>
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="jobTitle">Job Title <span class="required">*</span></label>
+                  <input type="text" class="form-control" id="jobTitle" name="jobTitle" placeholder="e.g. Senior Frontend Engineer" required>
+                  <span class="form-error"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="jobUrl">Job Posting URL</label>
+                  <input type="url" class="form-control" id="jobUrl" name="jobUrl" placeholder="https://careers.company.com/job/123">
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="location">Location</label>
+                  <input type="text" class="form-control" id="location" name="location" placeholder="e.g. San Francisco, CA or Remote">
+                  <span class="form-error"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="workMode">Work Mode</label>
+                  <select class="form-control form-select" id="workMode" name="workMode">
+                    <option value="Remote">Remote</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="On-site">On-site</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="employmentType">Employment Type</label>
+                  <select class="form-control form-select" id="employmentType" name="employmentType">
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Internship">Internship</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="salary">Salary / Compensation</label>
+                  <input type="text" class="form-control" id="salary" name="salary" placeholder="e.g. $130,000 - $150,000">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="source">Source of Job Posting</label>
+                  <select class="form-control form-select" id="source" name="source">
+                    <option value="LinkedIn">LinkedIn</option>
+                    <option value="Indeed">Indeed</option>
+                    <option value="Company Website">Company Website</option>
+                    <option value="Referral">Referral</option>
+                    <option value="Wellfound (AngelList)">Wellfound (AngelList)</option>
+                    <option value="Glassdoor">Glassdoor</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="status">Application Status <span class="required">*</span></label>
+                  <select class="form-control form-select" id="status" name="status">
+                    <option value="applied">Applied</option>
+                    <option value="review">In Review</option>
+                    <option value="interview">Interview</option>
+                    <option value="offer">Offer</option>
+                    <option value="rejected">Rejected</option>
+                    <option value="saved">Saved</option>
+                  </select>
+                  <span class="form-error"></span>
+                </div>
+              </div>
+
+              <div class="divider" style="margin: var(--sp-6) 0; border-top: 1px solid var(--clr-border);"></div>
+
+              <!-- Section 2: Dates & Deadlines -->
+              <h4 style="font-size: var(--fs-md); font-weight: var(--fw-semibold); color: var(--clr-primary-light); margin-bottom: var(--sp-4);">
+                2. Key Dates & Deadlines
+              </h4>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="applicationDate">Application Date <span class="required">*</span></label>
+                  <input type="date" class="form-control" id="applicationDate" name="applicationDate" required>
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="followUpDate">Follow-up Date</label>
+                  <input type="date" class="form-control" id="followUpDate" name="followUpDate">
+                  <span class="form-error"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="interviewDate">Interview Date</label>
+                  <input type="date" class="form-control" id="interviewDate" name="interviewDate">
+                  <span class="form-error"></span>
+                </div>
+              </div>
+
+              <div class="divider" style="margin: var(--sp-6) 0; border-top: 1px solid var(--clr-border);"></div>
+
+              <!-- Section 3: Contact & Notes -->
+              <h4 style="font-size: var(--fs-md); font-weight: var(--fw-semibold); color: var(--clr-primary-light); margin-bottom: var(--sp-4);">
+                3. Recruiter Contact & Notes
+              </h4>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="recruiterName">Recruiter / Contact Name</label>
+                  <input type="text" class="form-control" id="recruiterName" name="recruiterName" placeholder="e.g. Sarah Jenkins">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="recruiterEmail">Recruiter Email</label>
+                  <input type="email" class="form-control" id="recruiterEmail" name="recruiterEmail" placeholder="e.g. sarah.j@acme.com">
+                  <span class="form-error"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="notes">Notes & Key Highlights</label>
+                <textarea class="form-control" id="notes" name="notes" rows="4" placeholder="Tech stack, interview talking points, referral details, or company news..."></textarea>
+              </div>
+
+              <!-- Action buttons -->
+              <div style="display:flex; justify-content:flex-end; align-items:center; gap:var(--sp-4); margin-top:var(--sp-8); padding-top:var(--sp-6); border-top:1px solid var(--clr-border);">
+                <button type="reset" class="btn btn-secondary" id="resetBtn">Reset</button>
+                <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                  <span>💾</span> <span id="submitBtnText">Save Application</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/utils.js"></script>
+  <script>
+    // Logic for Add / Edit Application
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!API.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return;
+      }
+      setupSidebar();
+      setupUserInfo();
+
+      const form = document.getElementById('applicationForm');
+      const editId = getUrlParam('edit');
+      const pageHeading = document.getElementById('pageHeading');
+      const breadcrumbAction = document.getElementById('breadcrumbAction');
+      const formCardTitle = document.getElementById('formCardTitle');
+      const submitBtnText = document.getElementById('submitBtnText');
+
+      // Set default application date to today
+      const today = new Date().toISOString().split('T')[0];
+      form.applicationDate.value = today;
+
+      // Handle Edit Mode
+      if (editId) {
+        pageHeading.textContent = 'Edit Job Application';
+        breadcrumbAction.textContent = 'Edit';
+        formCardTitle.textContent = 'Update Application Details';
+        submitBtnText.textContent = 'Update Application';
+
+        try {
+          const app = await API.applications.getById(editId);
+          if (app) {
+            form.company.value = app.company || '';
+            form.jobTitle.value = app.jobTitle || '';
+            form.jobUrl.value = app.jobUrl || '';
+            form.location.value = app.location || '';
+            form.workMode.value = app.workMode || 'Remote';
+            form.employmentType.value = app.employmentType || 'Full-time';
+            form.salary.value = app.salary || '';
+            form.source.value = app.source || 'LinkedIn';
+            form.status.value = app.status || 'applied';
+            form.applicationDate.value = app.applicationDate || today;
+            form.followUpDate.value = app.followUpDate || '';
+            form.interviewDate.value = app.interviewDate || '';
+            form.recruiterName.value = app.recruiterName || '';
+            form.recruiterEmail.value = app.recruiterEmail || '';
+            form.notes.value = app.notes || '';
+          } else {
+            showToast('error', 'Error', 'Application not found.');
+            setTimeout(() => window.location.href = 'applications.html', 1500);
+          }
+        } catch (err) {
+          showToast('error', 'Error', 'Failed to load application data.');
+        }
+      }
+
+      Validator.attachRealtimeClear(form);
+
+      // Handle Submit
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        let jobUrlVal = form.jobUrl.value.trim();
+        if (jobUrlVal && !/^https?:\/\//i.test(jobUrlVal)) {
+          jobUrlVal = 'https://' + jobUrlVal;
+          form.jobUrl.value = jobUrlVal;
+        }
+
+        const formData = {
+          company: form.company.value.trim(),
+          companyName: form.company.value.trim(),
+          jobTitle: form.jobTitle.value.trim(),
+          jobUrl: jobUrlVal,
+          location: form.location.value.trim(),
+          workMode: form.workMode.value,
+          employmentType: form.employmentType.value,
+          salary: form.salary.value.trim(),
+          source: form.source.value,
+          status: form.status.value,
+          applicationDate: form.applicationDate.value,
+          followUpDate: form.followUpDate.value,
+          interviewDate: form.interviewDate.value,
+          recruiterName: form.recruiterName.value.trim(),
+          recruiterEmail: form.recruiterEmail.value.trim(),
+          notes: form.notes.value.trim(),
+        };
+
+        const validationRules = [
+          { field: 'company', rules: ['required'], label: 'Company Name' },
+          { field: 'jobTitle', rules: ['required'], label: 'Job Title' },
+          { field: 'applicationDate', rules: ['required', 'date'], label: 'Application Date' },
+        ];
+
+        if (formData.jobUrl) {
+          validationRules.push({ field: 'jobUrl', rules: ['url'], label: 'Job URL' });
+        }
+        if (formData.recruiterEmail) {
+          validationRules.push({ field: 'recruiterEmail', rules: ['email'], label: 'Recruiter Email' });
+        }
+
+        const { isValid, errors } = Validator.validate(formData, validationRules);
+
+        if (!isValid) {
+          Validator.showErrors(form, errors);
+          showToast('error', 'Validation Error', 'Please correct the highlighted fields.');
+          return;
+        }
+
+        const submitBtn = document.getElementById('submitBtn');
+        setLoading(submitBtn, true);
+
+        try {
+          if (editId) {
+            await API.applications.update(editId, formData);
+            showToast('success', 'Updated', 'Job application updated successfully!');
+          } else {
+            const created = await API.applications.create(formData);
+            const appId = (created && (created.id || created._id)) || null;
+
+            // If interview date provided, auto-create interview
+            if (formData.interviewDate && appId) {
+              try {
+                await API.interviews.create({
+                  applicationId: appId,
+                  company: formData.company,
+                  jobTitle: formData.jobTitle,
+                  interviewDate: formData.interviewDate,
+                  interviewTime: '10:00 AM',
+                  interviewType: 'Technical',
+                  round: 'Round 1',
+                  meetingLink: '',
+                  notes: 'Created automatically with application.',
+                  status: 'upcoming',
+                });
+              } catch (iErr) {
+                console.warn('Auto-create interview skipped:', iErr);
+              }
+            }
+
+            // If follow-up date provided, auto-create reminder
+            if (formData.followUpDate && appId) {
+              try {
+                await API.reminders.create({
+                  applicationId: appId,
+                  company: formData.company,
+                  jobTitle: formData.jobTitle,
+                  title: `Follow up with ${formData.company}`,
+                  reminderDate: formData.followUpDate,
+                  description: formData.recruiterName ? `Recruiter: ${formData.recruiterName}` : '',
+                  completed: false,
+                });
+              } catch (rErr) {
+                console.warn('Auto-create reminder skipped:', rErr);
+              }
+            }
+
+            showToast('success', 'Created', 'Job application added successfully!');
+          }
+
+          setTimeout(() => {
+            window.location.href = 'applications.html';
+          }, 800);
+        } catch (err) {
+          console.error('Failed to save application:', err);
+          showToast('error', 'Error', err.message || 'Failed to save application.');
+        } finally {
+          setLoading(submitBtn, false);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobTrackr — College Project Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-light: #6366f1;
+      --primary-dark: #3730a3;
+      --accent: #06b6d4;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --gradient-main: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+      --gradient-glow: radial-gradient(circle at 50% 20%, rgba(79, 70, 229, 0.18) 0%, transparent 70%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+    }
+
+    /* Top presentation navigation bar */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand .logo-badge {
+      background: var(--gradient-main);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slide-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .btn-nav {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-nav:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-fullscreen {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px;
+      font-size: 1.1rem;
+      border-radius: 6px;
+    }
+
+    .btn-fullscreen:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Progress bar */
+    .progress-bar-container {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      z-index: 99;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--gradient-main);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Slide Container */
+    .deck-container {
+      position: absolute;
+      top: 59px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      overflow: hidden;
+      background-image: var(--gradient-glow);
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 48px 64px 80px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px) scale(0.99);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Slide Titles & Layout */
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .slide-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    .slide-title span {
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .slide-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 820px;
+      line-height: 1.5;
+    }
+
+    /* Cards Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Speaker Notes Bar (Collapsible) */
+    .speaker-notes-drawer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #111827;
+      border-top: 2px solid var(--primary-light);
+      padding: 12px 28px;
+      z-index: 101;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .notes-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    .notes-tag {
+      font-weight: 700;
+      color: var(--accent-amber);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      background: rgba(245, 158, 11, 0.15);
+      padding: 2px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Architecture Diagram Blocks */
+    .arch-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .arch-layer {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .arch-label {
+      width: 180px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .arch-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .arch-chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Code & Schema tables */
+    .schema-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 10px;
+    }
+
+    .schema-table th, .schema-table td {
+      padding: 8px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .schema-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .schema-table code {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+    }
+
+    /* Title Slide Specifics */
+    .title-slide {
+      text-align: center;
+      align-items: center;
+    }
+
+    .title-slide .slide-title {
+      font-size: 3.4rem;
+      margin-bottom: 16px;
+    }
+
+    .title-badges {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .meta-box {
+      margin-top: 36px;
+      display: flex;
+      gap: 40px;
+      padding: 16px 32px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .meta-item h5 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-item p {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .slide {
+        padding: 24px;
+      }
+      .slide-title {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="logo-badge">📋</div>
+      <span>JobTrackr Presentation</span>
+    </div>
+
+    <div class="nav-controls">
+      <span class="slide-counter" id="slideCounter">Slide 1 / 15</span>
+      <button class="btn-nav" id="prevBtn" title="Previous Slide (← or PageUp)">◀ Prev</button>
+      <button class="btn-nav" id="nextBtn" title="Next Slide (→ or Space)">Next ▶</button>
+      <button class="btn-fullscreen" id="fsBtn" title="Toggle Fullscreen (F)">⛶</button>
+    </div>
+  </header>
+
+  <!-- Progress bar -->
+  <div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- Main Slide Deck -->
+  <main class="deck-container">
+
+    <!-- SLIDE 1: Title Slide -->
+    <section class="slide active title-slide" data-notes="Good morning/afternoon respected professors. Today I am presenting my full-stack web project called JobTrackr — an intelligent, centralized Job Application & Interview Management System.">
+      <div class="title-badges">
+        <span class="slide-badge">Academic Project Presentation</span>
+        <span class="slide-badge" style="color: var(--accent-green); border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.12)">MERN / MEVN Architecture</span>
+      </div>
+      <h1 class="slide-title">JobTrackr: <span>Smart Job Application Tracker</span></h1>
+      <p class="slide-subtitle" style="text-align: center; margin: 0 auto 20px;">
+        A Full-Stack Application to Organize, Track, and Optimize Job Search Workflows with Real-time Deadlines, Interview Pipelines, and Performance Analytics.
+      </p>
+
+      <div class="meta-box">
+        <div class="meta-item">
+          <h5>Project Domain</h5>
+          <p>Full-Stack Web Development</p>
+        </div>
+        <div class="meta-item">
+          <h5>Core Technologies</h5>
+          <p>Node.js, Express, MongoDB, Vanilla JS, CSS3</p>
+        </div>
+        <div class="meta-item">
+          <h5>Security</h5>
+          <p>JWT Auth & Bcrypt Hashing</p>
+        </div>
+        <div class="meta-item">
+          <h5>Current Status</h5>
+          <p style="color: var(--accent-green);">● Deployed & Fully Operational</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Problem Statement -->
+    <section class="slide" data-notes="Explain the real-world problem: Students and job seekers apply to 50+ jobs across LinkedIn, Indeed, and company portals. They forget follow-ups, miss interview schedules, and lose track in messy spreadsheets.">
+      <span class="slide-badge">The Background</span>
+      <h2 class="slide-title">The Problem: <span>Job Search Chaos</span></h2>
+      <p class="slide-subtitle">Modern job hunting involves applying to dozens of companies across multiple job portals, leading to severe tracking bottlenecks.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">📑</div>
+          <h3 class="card-title">Spreadsheet Fatigue</h3>
+          <p class="card-desc">Excel sheets are static, lack automated status updates, don't send reminder alerts, and quickly become unorganized.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⏰</div>
+          <h3 class="card-title">Missed Deadlines & Calls</h3>
+          <p class="card-desc">No centralized calendar or reminder engine causes candidates to miss recruiter follow-ups and interview rounds.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📉</div>
+          <h3 class="card-title">Zero Analytics on Progress</h3>
+          <p class="card-desc">Candidates have no visibility into their funnel: conversion rate from application to interview, and interview to offer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Proposed Solution -->
+    <section class="slide" data-notes="Explain our solution: A centralized, secure web app where candidates track applications through a visual pipeline, manage interview rounds, set automated follow-ups, and view analytics.">
+      <span class="slide-badge">Our Solution</span>
+      <h2 class="slide-title">The Solution: <span>JobTrackr Platform</span></h2>
+      <p class="slide-subtitle">A purpose-built full-stack application designed to give candidates a clear pipeline view and actionable insights.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <h3 class="card-title">Pipeline Tracking</h3>
+          <p class="card-desc">Categorizes jobs into clear stages: <em>Saved → Applied → In Review → Interview → Offer → Rejected</em>.</p>
+          <div class="pill-list">
+            <span class="pill">Status Pipeline</span>
+            <span class="pill">Real-time Count</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📅</div>
+          <h3 class="card-title">Interview Schedule Manager</h3>
+          <p class="card-desc">Dedicated interview tracker supporting multiple rounds (Technical, HR, Managerial), meeting links, and prep notes.</p>
+          <div class="pill-list">
+            <span class="pill">Calendar Sync</span>
+            <span class="pill">Notes Storage</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔔</div>
+          <h3 class="card-title">Intelligent Reminders</h3>
+          <p class="card-desc">Automated deadline detection that flags overdue follow-ups and keeps recruiters engaged before applications go cold.</p>
+          <div class="pill-list">
+            <span class="pill">Overdue Alerts</span>
+            <span class="pill">Status Toggles</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: System Architecture -->
+    <section class="slide" data-notes="Explain 3-tier architecture: Presentation Tier (Frontend HTML5/CSS3/JS), Application Tier (Node.js & Express REST API on Port 5000), and Data Tier (MongoDB on Port 27017). Mention CORS and JWT security.">
+      <span class="slide-badge">System Design</span>
+      <h2 class="slide-title">System <span>3-Tier Architecture</span></h2>
+      <p class="slide-subtitle">Robust decoupled architecture separating user interface, business logic, and persistent storage.</p>
+
+      <div class="arch-container">
+        <div class="arch-layer">
+          <div class="arch-label">1. Client Tier (Frontend)</div>
+          <div class="arch-items">
+            <span class="arch-chip">HTML5 Semantic Structure</span>
+            <span class="arch-chip">Custom Vanilla CSS3 (Dark/Light Design System)</span>
+            <span class="arch-chip">Modular ES6 JavaScript (Fetch API Layer)</span>
+            <span class="arch-chip">Local Storage (JWT Token Storage)</span>
+          </div>
+        </div>
+
+        <div class="arch-layer">
+          <div class="arch-label">2. Logic Tier (Backend API)</div>
+          <div class="arch-items">
+            <span class="arch-chip">Node.js Runtime</span>
+            <span class="arch-chip">Express.js RESTful API (Port 5000)</span>
+            <span class="arch-chip">JWT Authentication Middleware</span>
+            <span class="arch-chip">Bcryptjs Password Encryption</span>
+            <span class="arch-chip">CORS & Error Handler Middleware</span>
+          </div>
+        </div>
+
+        <div class="arch-layer">
+          <div class="arch-label">3. Data Tier (Database)</div>
+          <div class="arch-items">
+            <span class="arch-chip">MongoDB NoSQL Database (Port 27017)</span>
+            <span class="arch-chip">Mongoose ODM (Schema validation, indexes, virtuals)</span>
+            <span class="arch-chip">Relational referencing via ObjectId</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Tech Stack & Tools -->
+    <section class="slide" data-notes="Explain why we picked these technologies: Node.js for asynchronous I/O, Express for clean REST routing, MongoDB for flexible JSON document storage, and Vanilla JS for high performance without framework overhead.">
+      <span class="slide-badge">Technology Stack</span>
+      <h2 class="slide-title">Tools & <span>Technologies Used</span></h2>
+      <p class="slide-subtitle">Carefully chosen technologies ensuring high performance, low latency, and maintainability.</p>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Frontend</h3>
+          <p class="card-desc">HTML5, CSS3 Variables, Responsive Flexbox/Grid, Vanilla JavaScript (ES6+).</p>
+          <div class="pill-list"><span class="pill">Zero Bloat</span><span class="pill">Fast Loading</span></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🟢</div>
+          <h3 class="card-title">Backend API</h3>
+          <p class="card-desc">Node.js & Express.js with custom middleware for logging, CORS, and error handling.</p>
+          <div class="pill-list"><span class="pill">Express 4.19</span><span class="pill">REST API</span></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🍃</div>
+          <h3 class="card-title">Database</h3>
+          <p class="card-desc">MongoDB with Mongoose ODM for structured schemas, relationships, and data modeling.</p>
+          <div class="pill-list"><span class="pill">MongoDB</span><span class="pill">Mongoose 8</span></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3 class="card-title">Security & Dev</h3>
+          <p class="card-desc">JSON Web Tokens (JWT), Bcrypt.js (salt rounds), Nodemon, Dotenv config.</p>
+          <div class="pill-list"><span class="pill">JWT</span><span class="pill">Bcrypt</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Database Schema / ER Details -->
+    <section class="slide" data-notes="Explain the 4 primary collections: Users (authentication), Applications (job records linked to user), Interviews (scheduled rounds linked to applications), and Reminders (tasks with due dates).">
+      <span class="slide-badge">Database Design</span>
+      <h2 class="slide-title">Database <span>Schema & Entities</span></h2>
+      <p class="slide-subtitle">Four primary relational Mongoose collections linked through ObjectIds.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">👤 User Collection</h3>
+          <table class="schema-table">
+            <tr><th>Field</th><th>Type</th><th>Constraint</th></tr>
+            <tr><td><code>_id</code></td><td>ObjectId</td><td>Primary Key</td></tr>
+            <tr><td><code>name</code></td><td>String</td><td>Required, min 2 chars</td></tr>
+            <tr><td><code>email</code></td><td>String</td><td>Unique, regex validated</td></tr>
+            <tr><td><code>password</code></td><td>String</td><td>Hashed with bcrypt (hidden by default)</td></tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">💼 Application Collection</h3>
+          <table class="schema-table">
+            <tr><th>Field</th><th>Type</th><th>Constraint</th></tr>
+            <tr><td><code>userId</code></td><td>ObjectId</td><td>Ref: 'User', Indexed</td></tr>
+            <tr><td><code>companyName</code></td><td>String</td><td>Required</td></tr>
+            <tr><td><code>jobTitle</code></td><td>String</td><td>Required</td></tr>
+            <tr><td><code>status</code></td><td>Enum</td><td>Saved, Applied, Interview, Offer, Rejected</td></tr>
+            <tr><td><code>salary / location</code></td><td>String</td><td>Optional attributes</td></tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">🎙️ Interview Collection</h3>
+          <table class="schema-table">
+            <tr><th>Field</th><th>Type</th><th>Constraint</th></tr>
+            <tr><td><code>applicationId</code></td><td>ObjectId</td><td>Ref: 'Application'</td></tr>
+            <tr><td><code>round</code></td><td>String</td><td>Technical, HR, Managerial</td></tr>
+            <tr><td><code>interviewDate</code></td><td>Date</td><td>Indexed for chronological sorting</td></tr>
+            <tr><td><code>meetingLink</code></td><td>String</td><td>Zoom / Google Meet URL</td></tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">🔔 Reminder Collection</h3>
+          <table class="schema-table">
+            <tr><th>Field</th><th>Type</th><th>Constraint</th></tr>
+            <tr><td><code>applicationId</code></td><td>ObjectId</td><td>Ref: 'Application'</td></tr>
+            <tr><td><code>title</code></td><td>String</td><td>e.g., 'Follow up on Round 1'</td></tr>
+            <tr><td><code>dueDate</code></td><td>Date</td><td>Indexed, computed overdue virtual</td></tr>
+            <tr><td><code>completed</code></td><td>Boolean</td><td>Default: false</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Key Functional Modules -->
+    <section class="slide" data-notes="Highlight the main working modules: Auth module, Job Tracker CRUD module, Search & Filter engine, and Dashboard Analytics.">
+      <span class="slide-badge">Core Modules</span>
+      <h2 class="slide-title">Key <span>System Modules</span></h2>
+      <p class="slide-subtitle">Modular architecture providing end-to-end functionality for candidates.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🔐</div>
+          <h3 class="card-title">1. Authentication Module</h3>
+          <p class="card-desc">User registration, login, and authorization. Uses JWT stored in client-side storage to protect private endpoints.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <h3 class="card-title">2. Application CRUD</h3>
+          <p class="card-desc">Add, view, edit, and delete job postings with real-time status transitions and salary tracking.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔍</div>
+          <h3 class="card-title">3. Search & Filter Engine</h3>
+          <p class="card-desc">Instant keyword search across companies, status filtering, and sorting by application date or priority.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📆</div>
+          <h3 class="card-title">4. Interview Scheduler</h3>
+          <p class="card-desc">Calendar-ready interview tracker that logs rounds, dates, interviewer names, and feedback notes.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⏰</div>
+          <h3 class="card-title">5. Follow-up Engine</h3>
+          <p class="card-desc">Dynamic overdue calculation: flags applications needing prompt candidate follow-up.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📈</div>
+          <h3 class="card-title">6. Analytics & Funnel</h3>
+          <p class="card-desc">Aggregation queries computing total applications, active interviews, conversion rate %, and monthly volume.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: API Architecture & Endpoints -->
+    <section class="slide" data-notes="Walk through RESTful endpoints: /api/auth for authentication, /api/applications for job records, /api/interviews, and /api/dashboard for aggregate metrics. Note status codes 200, 201, 400, 401.">
+      <span class="slide-badge">REST API Design</span>
+      <h2 class="slide-title">RESTful <span>API Specifications</span></h2>
+      <p class="slide-subtitle">Standardized JSON request and response contracts adhering to REST conventions.</p>
+
+      <div class="card" style="padding: 16px 24px;">
+        <table class="schema-table" style="font-size: 0.9rem;">
+          <thead>
+            <tr><th>HTTP Method</th><th>Endpoint</th><th>Purpose</th><th>Protection</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>POST</code></td><td><code>/api/auth/register</code></td><td>Create new user account & return JWT</td><td>Public</td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/auth/login</code></td><td>Authenticate user credentials</td><td>Public</td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/applications</code></td><td>List user applications with pagination & filters</td><td><span style="color:var(--accent-green)">Bearer JWT</span></td></tr>
+            <tr><td><code>POST</code></td><td><code>/api/applications</code></td><td>Create new job application record</td><td><span style="color:var(--accent-green)">Bearer JWT</span></td></tr>
+            <tr><td><code>PUT / DELETE</code></td><td><code>/api/applications/:id</code></td><td>Update status or delete job entry</td><td><span style="color:var(--accent-green)">Bearer JWT</span></td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/dashboard/stats</code></td><td>Calculates metric counters & funnel rates</td><td><span style="color:var(--accent-green)">Bearer JWT</span></td></tr>
+            <tr><td><code>GET</code></td><td><code>/api/health</code></td><td>Server & DB health check monitor</td><td>Public</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: Security Implementation -->
+    <section class="slide" data-notes="Explain security: Password hashing using bcryptjs with salt, JWT authentication with expiration, CORS origin filtering to prevent unauthorized origins, and Mongoose query sanitization.">
+      <span class="slide-badge">Security & Integrity</span>
+      <h2 class="slide-title">Security & <span>Data Protection</span></h2>
+      <p class="slide-subtitle">Industry-standard measures to safeguard user data and protect API endpoints from common vulnerabilities.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <h3 class="card-title">Bcrypt Password Hashing</h3>
+          <p class="card-desc">Passwords are salted and hashed with <code>bcryptjs</code> before storage. The schema excludes the password hash in queries by default (<code>select: false</code>).</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔑</div>
+          <h3 class="card-title">Stateless JWT Auth</h3>
+          <p class="card-desc">JSON Web Tokens signed with a secret key validate each request through custom <code>authMiddleware</code> without server-side session bloat.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3 class="card-title">CORS & Input Validation</h3>
+          <p class="card-desc">Express CORS policy controls allowed origins. Centralized validation middleware rejects malformed ObjectIds and invalid email formats.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: Frontend Highlights & UX -->
+    <section class="slide" data-notes="Discuss the user experience: Fully responsive layout, modern typography with Plus Jakarta Sans, visual feedback on submit, password visibility toggles, and clean dashboard cards.">
+      <span class="slide-badge">User Experience</span>
+      <h2 class="slide-title">User Interface & <span>Frontend Design</span></h2>
+      <p class="slide-subtitle">Designed with modern aesthetics: glassmorphism cards, responsive layouts, and zero third-party UI framework bloat.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">Design System</h3>
+          <p class="card-desc">Unified CSS variable palette for consistent dark/light themes, typography scales, spacing tokens, and border radii.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📱</div>
+          <h3 class="card-title">100% Responsive</h3>
+          <p class="card-desc">Adapts seamlessly from mobile screens (320px) to ultra-wide desktop monitors using fluid Flexbox and CSS Grid.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Optimistic UI & Feedback</h3>
+          <p class="card-desc">Form field validations with instant inline error messages, loading spinners, and notification banners.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: Testing & Verification -->
+    <section class="slide" data-notes="Explain how we verified the system: Verified MongoDB connection, validated health check /api/health returning status 200, tested JWT token generation, verified CRUD operations, and checked edge cases like duplicate emails.">
+      <span class="slide-badge">Quality Assurance</span>
+      <h2 class="slide-title">Testing & <span>Validation</span></h2>
+      <p class="slide-subtitle">Rigorous verification across the application lifecycle to ensure reliability.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">🧪 API Testing & Health Checks</h3>
+          <p class="card-desc">
+            - Endpoint health monitoring via <code>/api/health</code> returning 200 OK.<br>
+            - Tested HTTP response codes (201 Created, 400 Bad Request, 401 Unauthorized).<br>
+            - Validated token expiry handling and unauthorized route rejection.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">🛡️ Boundary & Edge Case Testing</h3>
+          <p class="card-desc">
+            - Duplicate email registration prevention.<br>
+            - Strict password length enforcement (&ge; 6 characters).<br>
+            - Safe date conversions handling timezone offsets and overdue reminders.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: Advantages Over Traditional Methods -->
+    <section class="slide" data-notes="Compare JobTrackr with spreadsheets: Spreadsheets take manual effort, have no deadline alerts, are hard to use on phones, and do not securely isolate different users' private job data.">
+      <span class="slide-badge">Comparative Analysis</span>
+      <h2 class="slide-title">JobTrackr vs. <span>Traditional Spreadsheets</span></h2>
+      <p class="slide-subtitle">Why a dedicated web solution is vastly superior to Excel or Google Sheets.</p>
+
+      <div class="card" style="padding: 16px 24px;">
+        <table class="schema-table" style="font-size: 0.95rem;">
+          <thead>
+            <tr><th>Feature</th><th>Excel / Google Sheets</th><th>JobTrackr Web Application</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>User Authentication</strong></td><td>None (File sharing only)</td><td><span style="color:var(--accent-green)">✔ Secure Multi-user JWT Auth</span></td></tr>
+            <tr><td><strong>Automated Reminders</strong></td><td>❌ Requires complex macros/scripts</td><td><span style="color:var(--accent-green)">✔ Automated overdue detection</span></td></tr>
+            <tr><td><strong>Interview Pipeline</strong></td><td>❌ Static rows & text</td><td><span style="color:var(--accent-green)">✔ Dedicated multi-round tracking</span></td></tr>
+            <tr><td><strong>Analytics & Metrics</strong></td><td>Manual formulas & charts</td><td><span style="color:var(--accent-green)">✔ Real-time funnel & conversion stats</span></td></tr>
+            <tr><td><strong>Mobile Responsiveness</strong></td><td>Clunky sheet editing</td><td><span style="color:var(--accent-green)">✔ Native responsive web layout</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: Future Scope -->
+    <section class="slide" data-notes="Discuss future enhancements to impress professors: Chrome extension for 1-click scraping from LinkedIn, AI-powered resume matching against job descriptions, and Gmail API integration.">
+      <span class="slide-badge">Roadmap</span>
+      <h2 class="slide-title">Future <span>Enhancements</span></h2>
+      <p class="slide-subtitle">Promising future directions to scale JobTrackr into an AI-assisted career companion.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <h3 class="card-title">AI Resume Matching</h3>
+          <p class="card-desc">Integrate LLMs (Gemini / OpenAI API) to score resume keywords against job descriptions and suggest improvements.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧩</div>
+          <h3 class="card-title">Browser Extension</h3>
+          <p class="card-desc">A Chrome/Edge extension to 1-click scrape job title, company, and link directly from LinkedIn or Indeed into JobTrackr.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📬</div>
+          <h3 class="card-title">Email Auto-Sync</h3>
+          <p class="card-desc">Connect Gmail/Outlook APIs to automatically detect recruiter interview invitations and status changes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: Conclusion & Key Learnings -->
+    <section class="slide" data-notes="Summarize your key learnings: Successfully built an end-to-end full-stack app, mastered REST API design, implemented secure authentication, and gained practical experience with NoSQL database design.">
+      <span class="slide-badge">Summary</span>
+      <h2 class="slide-title">Conclusion & <span>Key Learnings</span></h2>
+      <p class="slide-subtitle">Practical takeaways acquired throughout the development lifecycle.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">🎯 Project Accomplishments</h3>
+          <p class="card-desc">
+            - Built a production-ready, fully functional full-stack web application.<br>
+            - Solved candidate disorganization through automated reminders and interview tracking.<br>
+            - Delivered a clean, responsive UI with zero bloated dependencies.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">💡 Technical Skills Mastered</h3>
+          <p class="card-desc">
+            - <strong>Full-Stack Integration</strong>: Seamless communication between Vanilla JS Fetch and Express endpoints.<br>
+            - <strong>Security Best Practices</strong>: Token-based stateless auth with Bcrypt and JWT.<br>
+            - <strong>Database Modeling</strong>: Mongoose schema design, indexing, and aggregation pipelines.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: Q&A / Thank You -->
+    <section class="slide title-slide" data-notes="Conclude with: Thank you for your time and attention. I am now happy to answer any questions or demonstrate the live application.">
+      <span class="slide-badge" style="color:var(--accent-green); border-color:rgba(16,185,129,0.3); background:rgba(16,185,129,0.12)">Viva / Q&A Ready</span>
+      <h2 class="slide-title">Thank You! <span>Questions & Answers</span></h2>
+      <p class="slide-subtitle" style="text-align: center; margin: 0 auto 28px;">
+        Open for questions, feedback, and live demonstration of the JobTrackr platform.
+      </p>
+
+      <div class="card" style="max-width: 720px; text-align: left; margin: 0 auto;">
+        <h4 style="color: var(--accent-amber); margin-bottom: 8px;">🎓 Frequently Asked Viva Questions Prepared:</h4>
+        <ul style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.8; margin-left: 20px;">
+          <li><em>Why did you choose MongoDB over SQL (MySQL/PostgreSQL)?</em></li>
+          <li><em>How does JWT authentication work and where is the token stored?</em></li>
+          <li><em>How do you handle CORS and prevent Cross-Site Scripting (XSS)?</em></li>
+          <li><em>What is the purpose of Mongoose schema indexing?</em></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Speaker Notes Drawer (Shown at bottom for the presenter) -->
+  <footer class="speaker-notes-drawer">
+    <div class="notes-content">
+      <span class="notes-tag">🗣️ What to speak to college panel:</span>
+      <span id="speakerNotesText">Loading notes...</span>
+    </div>
+    <div style="font-size: 0.8rem; color: var(--text-muted); flex-shrink: 0;">
+      Keyboard: <kbd style="background:#222; padding:2px 6px; border-radius:4px;">←</kbd> <kbd style="background:#222; padding:2px 6px; border-radius:4px;">→</kbd> or <kbd style="background:#222; padding:2px 6px; border-radius:4px;">Space</kbd> | Press <kbd style="background:#222; padding:2px 6px; border-radius:4px;">F</kbd> for Fullscreen
+    </div>
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+    const speakerNotesText = document.getElementById('speakerNotesText');
+    const fsBtn = document.getElementById('fsBtn');
+
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+
+    function updateSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= totalSlides) index = totalSlides - 1;
+
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === index);
+      });
+
+      currentSlide = index;
+      slideCounter.textContent = `Slide ${currentSlide + 1} / ${totalSlides}`;
+      progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+
+      // Update speaker notes
+      const notes = slides[currentSlide].getAttribute('data-notes') || 'No specific notes for this slide.';
+      speakerNotesText.textContent = notes;
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+      prevBtn.style.opacity = currentSlide === 0 ? '0.4' : '1';
+      nextBtn.style.opacity = currentSlide === totalSlides - 1 ? '0.4' : '1';
+    }
+
+    prevBtn.addEventListener('click', () => updateSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => updateSlide(currentSlide + 1));
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        updateSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        updateSlide(currentSlide - 1);
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      }
+    });
+
+    // Fullscreen toggle
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => console.log(err));
+      } else {
+        document.exitFullscreen();
+      }
+    }
+    fsBtn.addEventListener('click', toggleFullscreen);
+
+    // Initial load
+    updateSlide(0);
+  </script>
+</body>
+</html>

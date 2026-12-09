@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detailed analytics and conversion rates for your job search performance.">
+  <title>Analytics & Insights — JobTrackr</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">📋</div>
+        <span class="logo-text">JobTrackr</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Overview</div>
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="applications.html" class="nav-link">
+            <span class="nav-icon">📁</span>
+            <span>Applications</span>
+          </a>
+          <a href="add-application.html" class="nav-link">
+            <span class="nav-icon">➕</span>
+            <span>Add Application</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Management</div>
+          <a href="interviews.html" class="nav-link">
+            <span class="nav-icon">🎯</span>
+            <span>Interviews</span>
+          </a>
+          <a href="reminders.html" class="nav-link">
+            <span class="nav-icon">🔔</span>
+            <span>Reminders</span>
+          </a>
+          <a href="analytics.html" class="nav-link">
+            <span class="nav-icon">📈</span>
+            <span>Analytics</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user" id="userMenuBtn">
+          <div class="user-avatar">A</div>
+          <div class="user-info">
+            <div class="user-name">Alex Morgan</div>
+            <div class="user-email">alex@example.com</div>
+          </div>
+          <button id="logoutBtn" class="btn btn-icon btn-ghost" title="Log Out" style="margin-left:auto;">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+          <div>
+            <h1 class="page-title">Analytics & Insights</h1>
+            <div class="page-breadcrumb">Conversion rates and application trends</div>
+          </div>
+        </div>
+        <div class="header-right">
+          <a href="add-application.html" class="btn btn-primary btn-sm">
+            <span>➕</span> Add Application
+          </a>
+        </div>
+      </header>
+
+      <!-- Page Body Content -->
+      <div class="page-content">
+        <!-- Top Rate Metric Cards -->
+        <section aria-labelledby="rateCardsHeading" style="margin-bottom:var(--sp-8);">
+          <h2 id="rateCardsHeading" class="sr-only">Key Conversion Metrics</h2>
+          <div class="stats-grid" id="rateCards" style="grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+            <div class="card" style="padding: 2rem; text-align: center; color: var(--clr-text-muted);">
+              Loading metrics...
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts Grid 1: Status Donut + Monthly Bar Chart -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:var(--sp-6); margin-bottom:var(--sp-6);">
+          <!-- Applications by Status (Donut Chart) -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Applications by Status</h3>
+                <p class="card-subtitle">Distribution across your pipeline</p>
+              </div>
+            </div>
+            <div class="card-body" style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+              <canvas id="statusChart" style="max-width:100%; display:block; margin: 0 auto;"></canvas>
+              <div id="statusLegend" style="width:100%; margin-top:var(--sp-5); max-width:280px;"></div>
+            </div>
+          </div>
+
+          <!-- Applications by Month (Bar Chart) -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Monthly Activity</h3>
+                <p class="card-subtitle">Number of applications submitted per month</p>
+              </div>
+            </div>
+            <div class="card-body" style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+              <canvas id="monthlyChart" style="width:100%; max-width:100%; display:block;"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Grid 2: Pipeline Funnel + Summary Table -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:var(--sp-6);">
+          <!-- Pipeline Funnel -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Hiring Funnel</h3>
+                <p class="card-subtitle">Progression from Application to Offer</p>
+              </div>
+            </div>
+            <div class="card-body" style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+              <canvas id="funnelChart" style="width:100%; max-width:100%; display:block;"></canvas>
+            </div>
+          </div>
+
+          <!-- Detailed Summary Table -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Performance Summary</h3>
+                <p class="card-subtitle">Key conversion indicators</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="summaryTable" class="table-container">
+                <div style="padding: 2rem; text-align: center; color: var(--clr-text-muted);">
+                  Loading performance metrics...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

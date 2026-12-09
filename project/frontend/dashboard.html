@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JobTrackr Dashboard — Overview of applications, upcoming interviews, and follow-ups.">
+  <title>Dashboard — JobTrackr</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">📋</div>
+        <span class="logo-text">JobTrackr</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Overview</div>
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="applications.html" class="nav-link">
+            <span class="nav-icon">📁</span>
+            <span>Applications</span>
+          </a>
+          <a href="add-application.html" class="nav-link">
+            <span class="nav-icon">➕</span>
+            <span>Add Application</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Management</div>
+          <a href="interviews.html" class="nav-link">
+            <span class="nav-icon">🎯</span>
+            <span>Interviews</span>
+          </a>
+          <a href="reminders.html" class="nav-link">
+            <span class="nav-icon">🔔</span>
+            <span>Reminders</span>
+          </a>
+          <a href="analytics.html" class="nav-link">
+            <span class="nav-icon">📈</span>
+            <span>Analytics</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user" id="userMenuBtn">
+          <div class="user-avatar">A</div>
+          <div class="user-info">
+            <div class="user-name">Alex Morgan</div>
+            <div class="user-email">alex@example.com</div>
+          </div>
+          <button id="logoutBtn" class="btn btn-icon btn-ghost" title="Log Out" style="margin-left:auto;">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+          <div>
+            <h1 class="page-title">Dashboard</h1>
+            <div class="page-breadcrumb">Welcome back, <span class="user-name">Alex</span></div>
+          </div>
+        </div>
+        <div class="header-right">
+          <a href="add-application.html" class="btn btn-primary btn-sm">
+            <span>➕</span> Add Application
+          </a>
+          <a href="reminders.html" class="header-btn" title="Reminders">
+            <span>🔔</span>
+            <span class="notification-dot"></span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Page Body Content -->
+      <div class="page-content">
+        <!-- Summary Stats Grid -->
+        <section aria-labelledby="statsHeading">
+          <h2 id="statsHeading" class="sr-only">Application Statistics</h2>
+          <div class="stats-grid" id="statsGrid">
+            <!-- Dynamically populated by dashboard.js -->
+            <div class="card" style="padding: 2rem; text-align: center; color: var(--clr-text-muted);">
+              Loading dashboard metrics...
+            </div>
+          </div>
+        </section>
+
+        <!-- Dashboard Two-Column Grid -->
+        <div class="dashboard-grid">
+          <!-- Recent Applications Column -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Recent Applications</h3>
+                <p class="card-subtitle">Your latest job submissions</p>
+              </div>
+              <a href="applications.html" class="btn btn-ghost btn-sm">View All →</a>
+            </div>
+            <div class="card-body">
+              <div class="recent-list" id="recentApplications">
+                <div style="padding: 2rem; text-align: center; color: var(--clr-text-muted);">
+                  Loading recent applications...
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upcoming Schedule Column -->
+          <div style="display: flex; flex-direction: column; gap: var(--sp-6);">
+            <!-- Upcoming Interviews -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Upcoming Interviews</h3>
+                  <p class="card-subtitle">Scheduled sessions & rounds</p>
+                </div>
+                <a href="interviews.html" class="btn btn-ghost btn-sm">Manage →</a>
+              </div>
+              <div class="card-body">
+                <div class="upcoming-list" id="upcomingInterviews">
+                  <div style="padding: 1.5rem; text-align: center; color: var(--clr-text-muted);">
+                    Loading upcoming interviews...
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Follow-up Reminders -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Follow-up Reminders</h3>
+                  <p class="card-subtitle">Pending deadlines and check-ins</p>
+                </div>
+                <a href="reminders.html" class="btn btn-ghost btn-sm">View All →</a>
+              </div>
+              <div class="card-body">
+                <div class="upcoming-list" id="upcomingReminders">
+                  <div style="padding: 1.5rem; text-align: center; color: var(--clr-text-muted);">
+                    Loading reminders...
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

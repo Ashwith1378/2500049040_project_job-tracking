@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JobTrackr — Track your job applications, interviews, and follow-ups in one place. Stay organized during your job search.">
+  <title>JobTrackr — Smart Job Application Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="auth-page landing-page">
+    <!-- Brand Panel -->
+    <div class="auth-brand">
+      <div class="brand-content">
+        <div class="brand-logo">
+          <div class="logo-icon">📋</div>
+          <span class="logo-text">JobTrackr</span>
+        </div>
+
+        <h1>Your Job Search,<br>Organized & Simplified</h1>
+        <p class="brand-description">
+          Track every application, prepare for every interview, and never miss a follow-up. 
+          JobTrackr helps you manage your entire job search workflow in one beautiful dashboard.
+        </p>
+
+        <div class="brand-features">
+          <div class="brand-feature">
+            <div class="feature-icon">📊</div>
+            <div class="feature-text">
+              <h4>Smart Dashboard</h4>
+              <p>Get a bird's-eye view of your applications with real-time statistics and insights.</p>
+            </div>
+          </div>
+          <div class="brand-feature">
+            <div class="feature-icon">📅</div>
+            <div class="feature-text">
+              <h4>Interview Management</h4>
+              <p>Schedule, prepare for, and track all your interviews with detailed notes.</p>
+            </div>
+          </div>
+          <div class="brand-feature">
+            <div class="feature-icon">🔔</div>
+            <div class="feature-text">
+              <h4>Follow-up Reminders</h4>
+              <p>Never miss a follow-up with smart reminders and deadline tracking.</p>
+            </div>
+          </div>
+          <div class="brand-feature">
+            <div class="feature-icon">📈</div>
+            <div class="feature-text">
+              <h4>Analytics & Insights</h4>
+              <p>Understand your success rate and optimize your job search strategy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Panel -->
+    <div class="auth-form-panel">
+      <div class="auth-form-container">
+        <div class="auth-form-header">
+          <div class="mobile-logo">
+            <div class="logo-icon">📋</div>
+            <span class="logo-text">JobTrackr</span>
+          </div>
+          <h2>Welcome back</h2>
+          <p>Sign in to your account to continue</p>
+        </div>
+
+        <div class="form-message" id="formMessage"></div>
+
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address <span class="required">*</span></label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password <span class="required">*</span></label>
+            <div class="password-input">
+              <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" autocomplete="current-password">
+              <button type="button" class="toggle-password" aria-label="Show password">👁️</button>
+            </div>
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" name="remember"> Remember me
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Sign In</button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Don't have an account? <a href="register.html">Create one</a></p>
+        </div>
+
+        <div style="margin-top: var(--sp-6); padding: var(--sp-4); background: var(--clr-surface); border-radius: var(--radius-lg); border: 1px solid var(--clr-border);">
+          <p style="font-size: var(--fs-xs); color: var(--clr-text-muted); margin-bottom: var(--sp-2);">Demo credentials:</p>
+          <p style="font-size: var(--fs-sm); color: var(--clr-text-secondary);">
+            <strong>Email:</strong> alex@example.com<br>
+            <strong>Password:</strong> password123
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detailed overview of a specific job application in JobTrackr.">
+  <title>Application Details — JobTrackr</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">📋</div>
+        <span class="logo-text">JobTrackr</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Overview</div>
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="applications.html" class="nav-link">
+            <span class="nav-icon">📁</span>
+            <span>Applications</span>
+          </a>
+          <a href="add-application.html" class="nav-link">
+            <span class="nav-icon">➕</span>
+            <span>Add Application</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Management</div>
+          <a href="interviews.html" class="nav-link">
+            <span class="nav-icon">🎯</span>
+            <span>Interviews</span>
+          </a>
+          <a href="reminders.html" class="nav-link">
+            <span class="nav-icon">🔔</span>
+            <span>Reminders</span>
+          </a>
+          <a href="analytics.html" class="nav-link">
+            <span class="nav-icon">📈</span>
+            <span>Analytics</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user" id="userMenuBtn">
+          <div class="user-avatar">A</div>
+          <div class="user-info">
+            <div class="user-name">Alex Morgan</div>
+            <div class="user-email">alex@example.com</div>
+          </div>
+          <button id="logoutBtn" class="btn btn-icon btn-ghost" title="Log Out" style="margin-left:auto;">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+          <div>
+            <h1 class="page-title">Application Details</h1>
+            <div class="page-breadcrumb">
+              <a href="applications.html" style="color:var(--clr-text-muted);">Applications</a> / <span id="breadcrumbCompany">Details</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-right" id="headerActions">
+          <a href="applications.html" class="btn btn-secondary btn-sm">← Back to List</a>
+        </div>
+      </header>
+
+      <!-- Page Body Content -->
+      <div class="page-content" id="detailsContainer" style="max-width: 1000px; margin: 0 auto;">
+        <div class="card" style="padding: 3rem; text-align: center; color: var(--clr-text-muted);">
+          Loading application details...
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!API.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return;
+      }
+      setupSidebar();
+      setupUserInfo();
+
+      const container = document.getElementById('detailsContainer');
+      const breadcrumbCompany = document.getElementById('breadcrumbCompany');
+      const id = getUrlParam('id');
+
+      if (!id) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">❓</div>
+            <h3>No Application Specified</h3>
+            <p>Please select an application from the applications list.</p>
+            <a href="applications.html" class="btn btn-primary">View Applications</a>
+          </div>`;
+        return;
+      }
+
+      await loadDetails(id);
+
+      async function loadDetails(appId) {
+        try {
+          const app = await API.applications.getById(appId);
+          if (!app) {
+            container.innerHTML = `
+              <div class="empty-state">
+                <div class="empty-icon">🔍</div>
+                <h3>Application Not Found</h3>
+                <p>The requested application could not be found or was deleted.</p>
+                <a href="applications.html" class="btn btn-primary">View Applications</a>
+              </div>`;
+            return;
+          }
+
+          breadcrumbCompany.textContent = app.company;
+          const currentId = app.id || app._id;
+
+          // Fetch related interviews and reminders
+          const allInterviews = await API.interviews.getAll();
+          const relatedInterviews = allInterviews.filter(i => 
+            (i.applicationId && (i.applicationId === currentId || i.applicationId === app.id)) || 
+            (i.company && i.company.toLowerCase() === app.company.toLowerCase())
+          );
+
+          const allReminders = await API.reminders.getAll();
+          const relatedReminders = allReminders.filter(r => 
+            (r.applicationId && (r.applicationId === currentId || r.applicationId === app.id)) || 
+            (r.company && r.company.toLowerCase() === app.company.toLowerCase())
+          );
+
+          renderContent(app, relatedInterviews, relatedReminders);
+        } catch (err) {
+          console.error(err);
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">⚠️</div>
+              <h3>Error Loading Application</h3>
+              <p>${err.message || 'Unable to retrieve details.'}</p>
+              <a href="applications.html" class="btn btn-primary">Back to List</a>
+            </div>`;
+        }
+      }
+
+      function renderContent(app, interviews, reminders) {
+        const currentId = app.id || app._id;
+        container.innerHTML = `
+          <!-- Header Hero Card -->
+          <div class="card" style="margin-bottom: var(--sp-6);">
+            <div class="card-body" style="padding: var(--sp-6);">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:var(--sp-4);">
+                <div style="display:flex; align-items:center; gap:var(--sp-4);">
+                  <div class="item-avatar" style="width:64px; height:64px; font-size:1.75rem; border-radius:var(--radius-lg); background:linear-gradient(135deg, var(--clr-primary), var(--clr-accent)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:bold;">
+                    ${app.company.charAt(0)}
+                  </div>
+                  <div>
+                    <h2 style="font-size:var(--fs-2xl); font-weight:var(--fw-bold); margin-bottom:var(--sp-1);">${escapeHTML(app.company)}</h2>
+                    <p style="font-size:var(--fs-lg); color:var(--clr-text-secondary); margin-bottom:var(--sp-2);">${escapeHTML(app.jobTitle)}</p>
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-3);">
+                      <span class="badge badge-${app.status}" style="font-size:var(--fs-sm); padding:4px 12px;">
+                        ${capitalizeStatus(app.status)}
+                      </span>
+                      <span style="font-size:var(--fs-sm); color:var(--clr-text-muted);">
+                        Applied: <strong>${formatDate(app.applicationDate)}</strong>
+                      </span>
+                      ${app.jobUrl ? `
+                        <a href="${escapeHTML(app.jobUrl)}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost" style="color:var(--clr-primary-light);">
+                          🔗 View Job Posting ↗
+                        </a>
+                      ` : ''}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Action Controls -->
+                <div style="display:flex; align-items:center; gap:var(--sp-3);">
+                  <!-- Change Status Quick Dropdown -->
+                  <div class="dropdown">
+                    <button class="btn btn-secondary btn-sm" onclick="this.nextElementSibling.classList.toggle('active')">
+                      Status: ${capitalizeStatus(app.status)} ▾
+                    </button>
+                    <div class="dropdown-menu">
+                      <button class="dropdown-item" onclick="updateAppStatus('${currentId}', 'applied')">📤 Applied</button>
+                      <button class="dropdown-item" onclick="updateAppStatus('${currentId}', 'review')">🔍 In Review</button>
+                      <button class="dropdown-item" onclick="updateAppStatus('${currentId}', 'interview')">🎯 Interview</button>
+                      <button class="dropdown-item" onclick="updateAppStatus('${currentId}', 'offer')">🎉 Offer</button>
+                      <button class="dropdown-item" onclick="updateAppStatus('${currentId}', 'rejected')">✗ Rejected</button>
+                      <button class="dropdown-item" onclick="updateAppStatus('${currentId}', 'saved')">💾 Saved</button>
+                    </div>
+                  </div>
+
+                  <a href="add-application.html?edit=${currentId}" class="btn btn-primary btn-sm">
+                    ✏️ Edit
+                  </a>
+                  <button class="btn btn-danger btn-sm" onclick="deleteCurrentApp('${currentId}', '${escapeHTML(app.company)}')">
+                    🗑️ Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Details 2-Column Grid -->
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:var(--sp-6); margin-bottom:var(--sp-6);">
+            <!-- Role Details Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Role Details</h3>
+              </div>
+              <div class="card-body">
+                <table style="width:100%; border-collapse:collapse;">
+                  <tbody>
+                    <tr style="border-bottom:1px solid var(--clr-border);">
+                      <td style="padding:10px 0; color:var(--clr-text-muted); font-size:var(--fs-sm); width:40%;">Location</td>
+                      <td style="padding:10px 0; font-weight:var(--fw-medium); font-size:var(--fs-sm);">${escapeHTML(app.location || '—')}</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--clr-border);">
+                      <td style="padding:10px 0; color:var(--clr-text-muted); font-size:var(--fs-sm);">Work Mode</td>
+                      <td style="padding:10px 0; font-weight:var(--fw-medium); font-size:var(--fs-sm);">${escapeHTML(app.workMode || '—')}</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--clr-border);">
+                      <td style="padding:10px 0; color:var(--clr-text-muted); font-size:var(--fs-sm);">Employment</td>
+                      <td style="padding:10px 0; font-weight:var(--fw-medium); font-size:var(--fs-sm);">${escapeHTML(app.employmentType || '—')}</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--clr-border);">
+                      <td style="padding:10px 0; color:var(--clr-text-muted); font-size:var(--fs-sm);">Compensation</td>
+                      <td style="padding:10px 0; font-weight:var(--fw-medium); font-size:var(--fs-sm);">${escapeHTML(app.salary || 'Not specified')}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:10px 0; color:var(--clr-text-muted); font-size:var(--fs-sm);">Job Source</td>
+                      <td style="padding:10px 0; font-weight:var(--fw-medium); font-size:var(--fs-sm);">${escapeHTML(app.source || '—')}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Recruiter & Deadlines Card -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Recruiter & Dates</h3>
+              </div>
+              <div class="card-body">
+                <table style="width:100%; border-collapse:collapse;">
+                  <tbody>
+                    <tr style="border-bottom:1px solid var(--clr-border);">
+                      <td style="padding:10px 0; color:var(--clr-text-muted); font-size:var(--fs-sm); width:40%;">Recruiter</td>
+                      <td style="padding:10px 0; font-weight:var(--fw-medium); font-size:var(--fs-sm);">${escapeHTML(app.recruiterName || '—')}</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--clr-border);">
+                      <td style="padding:10px 0; color:var(--clr-text-muted); font-size:var(--fs-sm);">Recruiter Email</td>
+                      <td style="padding:10px 0; font-weight:var(--fw-medium); font-size:var(--fs-sm);">
+                        ${app.recruiterEmail ? `<a href="mailto:${escapeHTML(app.recruiterEmail)}" style="color:var(--clr-primary-light);">${escapeHTML(app.recruiterEmail)}</a>` : '—'}
+                      </td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--clr-border);">
+                      <td style="padding:10px 0; color:var(--clr-text-muted); font-size:var(--fs-sm);">Next Follow-up</td>
+                      <td style="padding:10px 0; font-weight:var(--fw-medium); font-size:var(--fs-sm);">
+                        ${app.followUpDate ? `📅 ${formatDate(app.followUpDate)}` : 'No follow-up set'}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding:10px 0; color:var(--clr-text-muted); font-size:var(--fs-sm);">Interview Date</td>
+                      <td style="padding:10px 0; font-weight:var(--fw-medium); font-size:var(--fs-sm);">
+                        ${app.interviewDate ? `🎯 ${formatDate(app.interviewDate)}` : 'None scheduled'}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notes Card -->
+          <div class="card" style="margin-bottom:var(--sp-6);">
+            <div class="card-header">
+              <h3 class="card-title">Notes & Strategy</h3>
+            </div>
+            <div class="card-body">
+              <p style="white-space:pre-wrap; color:var(--clr-text-secondary); line-height:1.6; font-size:var(--fs-sm);">
+                ${app.notes ? escapeHTML(app.notes) : '<em style="color:var(--clr-text-muted);">No notes recorded for this application. Click Edit to add interview notes, tech stack highlights, or referral details.</em>'}
+              </p>
+            </div>
+          </div>
+
+          <!-- Associated Interviews & Reminders -->
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:var(--sp-6);">
+            <!-- Linked Interviews -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Interviews (${interviews.length})</h3>
+                  <p class="card-subtitle">Scheduled rounds for this role</p>
+                </div>
+                <a href="interviews.html" class="btn btn-sm btn-ghost">+ Schedule</a>
+              </div>
+              <div class="card-body">
+                ${interviews.length === 0 ? `
+                  <p style="color:var(--clr-text-muted); font-size:var(--fs-sm); padding:var(--sp-4) 0;">No interview sessions recorded yet.</p>
+                ` : `
+                  <div class="upcoming-list">
+                    ${interviews.map(iv => `
+                      <div class="upcoming-item interview">
+                        <div class="upcoming-header">
+                          <div class="upcoming-title">${escapeHTML(iv.round)} — ${escapeHTML(iv.type)}</div>
+                          <span class="badge badge-interview">${iv.status || 'upcoming'}</span>
+                        </div>
+                        <div class="upcoming-details">
+                          <span>📅 ${formatDate(iv.date)}</span>
+                          <span>🕐 ${iv.time || 'TBD'}</span>
+                        </div>
+                        ${iv.notes ? `<div style="font-size:0.75rem; color:var(--clr-text-muted); margin-top:4px;">${escapeHTML(iv.notes)}</div>` : ''}
+                      </div>
+                    `).join('')}
+                  </div>
+                `}
+              </div>
+            </div>
+
+            <!-- Linked Follow-ups -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Follow-up Reminders (${reminders.length})</h3>
+                  <p class="card-subtitle">Action items and check-ins</p>
+                </div>
+                <a href="reminders.html" class="btn btn-sm btn-ghost">+ Add</a>
+              </div>
+              <div class="card-body">
+                ${reminders.length === 0 ? `
+                  <p style="color:var(--clr-text-muted); font-size:var(--fs-sm); padding:var(--sp-4) 0;">No follow-up reminders recorded yet.</p>
+                ` : `
+                  <div class="upcoming-list">
+                    ${reminders.map(r => `
+                      <div class="upcoming-item followup">
+                        <div class="upcoming-header">
+                          <div class="upcoming-title">${escapeHTML(r.title)}</div>
+                          <span class="badge badge-${r.status === 'overdue' ? 'rejected' : r.status === 'completed' ? 'offer' : 'review'}">${capitalizeStatus(r.status)}</span>
+                        </div>
+                        <div class="upcoming-details">
+                          <span>📅 ${formatDate(r.date)}</span>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      window.updateAppStatus = async (appId, newStatus) => {
+        try {
+          await API.applications.updateStatus(appId, newStatus);
+          showToast('success', 'Status Updated', `Status changed to ${capitalizeStatus(newStatus)}.`);
+          closeAllDropdowns();
+          await loadDetails(appId);
+        } catch (err) {
+          showToast('error', 'Error', err.message);
+        }
+      };
+
+      window.deleteCurrentApp = (appId, companyName) => {
+        showConfirmDialog(
+          `Delete application for ${companyName}?`,
+          'This action cannot be undone. All related interviews and reminders will also be deleted.',
+          async () => {
+            try {
+              await API.applications.delete(appId);
+              showToast('success', 'Deleted', 'Application deleted successfully.');
+              setTimeout(() => {
+                window.location.href = 'applications.html';
+              }, 800);
+            } catch (err) {
+              showToast('error', 'Error', err.message);
+            }
+          }
+        );
+      };
+    });
+  </script>
+</body>
+</html>

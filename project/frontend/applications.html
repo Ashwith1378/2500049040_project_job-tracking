@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View, search, filter, and manage all your saved job applications.">
+  <title>Applications — JobTrackr</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">📋</div>
+        <span class="logo-text">JobTrackr</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-title">Overview</div>
+          <a href="dashboard.html" class="nav-link">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="applications.html" class="nav-link">
+            <span class="nav-icon">📁</span>
+            <span>Applications</span>
+          </a>
+          <a href="add-application.html" class="nav-link">
+            <span class="nav-icon">➕</span>
+            <span>Add Application</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-title">Management</div>
+          <a href="interviews.html" class="nav-link">
+            <span class="nav-icon">🎯</span>
+            <span>Interviews</span>
+          </a>
+          <a href="reminders.html" class="nav-link">
+            <span class="nav-icon">🔔</span>
+            <span>Reminders</span>
+          </a>
+          <a href="analytics.html" class="nav-link">
+            <span class="nav-icon">📈</span>
+            <span>Analytics</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user" id="userMenuBtn">
+          <div class="user-avatar">A</div>
+          <div class="user-info">
+            <div class="user-name">Alex Morgan</div>
+            <div class="user-email">alex@example.com</div>
+          </div>
+          <button id="logoutBtn" class="btn btn-icon btn-ghost" title="Log Out" style="margin-left:auto;">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+          <div>
+            <h1 class="page-title">Job Applications</h1>
+            <div class="page-breadcrumb">Manage and monitor all submitted roles</div>
+          </div>
+        </div>
+        <div class="header-right">
+          <a href="add-application.html" class="btn btn-primary btn-sm">
+            <span>➕</span> Add Application
+          </a>
+        </div>
+      </header>
+
+      <!-- Page Body Content -->
+      <div class="page-content">
+        <!-- Quick Status Pills -->
+        <div id="quickStats" class="quick-stats-row" style="display:flex; flex-wrap:wrap; gap:var(--sp-4); margin-bottom:var(--sp-6);">
+          <!-- Populated by applications.js -->
+        </div>
+
+        <!-- Filter & Control Bar -->
+        <div class="filter-bar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--sp-4); margin-bottom:var(--sp-6); background:var(--clr-surface); padding:var(--sp-4) var(--sp-5); border-radius:var(--radius-lg); border:1px solid var(--clr-border);">
+          <!-- Left: Search and Status -->
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-3); flex:1; min-width:280px;">
+            <div style="position:relative; flex:1; min-width:220px; max-width:380px;">
+              <input type="text" id="searchInput" class="form-control" placeholder="Search company, title, or location..." style="padding-left:2.25rem;">
+              <span style="position:absolute; left:0.75rem; top:50%; transform:translateY(-50%); color:var(--clr-text-muted); pointer-events:none;">🔍</span>
+            </div>
+
+            <div style="min-width:140px;">
+              <select id="statusFilter" class="form-control form-select">
+                <option value="all">All Statuses</option>
+                <option value="applied">Applied</option>
+                <option value="review">In Review</option>
+                <option value="interview">Interview</option>
+                <option value="offer">Offer</option>
+                <option value="rejected">Rejected</option>
+                <option value="saved">Saved</option>
+              </select>
+            </div>
+
+            <div style="min-width:150px;">
+              <select id="sortSelect" class="form-control form-select">
+                <option value="createdAt:desc">Newest First</option>
+                <option value="createdAt:asc">Oldest First</option>
+                <option value="company:asc">Company (A-Z)</option>
+                <option value="applicationDate:desc">Applied Date</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Right: View Toggle (Table / Grid) -->
+          <div class="view-toggle" style="display:flex; gap:var(--sp-1); background:var(--clr-bg-primary); padding:3px; border-radius:var(--radius-md); border:1px solid var(--clr-border);">
+            <button class="btn btn-sm btn-ghost toggle-btn active" data-view="table" title="Table View" style="padding:0.35rem 0.65rem;">
+              <span>📑 Table</span>
+            </button>
+            <button class="btn btn-sm btn-ghost toggle-btn" data-view="cards" title="Cards View" style="padding:0.35rem 0.65rem;">
+              <span>🗂️ Cards</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Applications Container (Table or Grid rendered by JS) -->
+        <div id="applicationsContainer">
+          <div class="card" style="padding: 3rem; text-align: center; color: var(--clr-text-muted);">
+            Loading applications...
+          </div>
+        </div>
+
+        <!-- Pagination Bar -->
+        <div id="pagination" class="pagination" style="display:flex; justify-content:center; align-items:center; gap:var(--sp-2); margin-top:var(--sp-8);">
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/applications.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to your JobTrackr account to manage your job applications.">
+  <title>Sign In — JobTrackr</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Brand Panel -->
+    <div class="auth-brand">
+      <div class="brand-content">
+        <a href="index.html" class="brand-logo" style="text-decoration:none;">
+          <div class="logo-icon">📋</div>
+          <span class="logo-text">JobTrackr</span>
+        </a>
+
+        <h1>Stay Ahead in Your Career Search</h1>
+        <p class="brand-description">
+          Keep all your applications, interview schedules, notes, and follow-up reminders 
+          neatly organized in one intuitive platform.
+        </p>
+
+        <div class="brand-features">
+          <div class="brand-feature">
+            <div class="feature-icon">📊</div>
+            <div class="feature-text">
+              <h4>Application Status Pipeline</h4>
+              <p>Easily transition applications from Applied through to Interview and Offer.</p>
+            </div>
+          </div>
+          <div class="brand-feature">
+            <div class="feature-icon">📅</div>
+            <div class="feature-text">
+              <h4>Interview Schedule</h4>
+              <p>Keep track of technical rounds, meeting links, and interviewer notes.</p>
+            </div>
+          </div>
+          <div class="brand-feature">
+            <div class="feature-icon">🔔</div>
+            <div class="feature-text">
+              <h4>Follow-up Deadlines</h4>
+              <p>Never let an opportunity slip away with automated reminder alerts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Panel -->
+    <div class="auth-form-panel">
+      <div class="auth-form-container">
+        <div class="auth-form-header">
+          <div class="mobile-logo">
+            <div class="logo-icon">📋</div>
+            <span class="logo-text">JobTrackr</span>
+          </div>
+          <h2>Welcome back</h2>
+          <p>Sign in to your account to continue</p>
+        </div>
+
+        <div class="form-message" id="formMessage"></div>
+
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address <span class="required">*</span></label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" autocomplete="email" value="alex@example.com">
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password <span class="required">*</span></label>
+            <div class="password-input">
+              <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" value="password123">
+              <button type="button" class="toggle-password" aria-label="Show password">👁️</button>
+            </div>
+            <span class="form-error"></span>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" name="remember" checked> Remember me
+            </label>
+            <a href="#" class="forgot-link" onclick="alert('Demo account: alex@example.com / password123'); return false;">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Sign In</button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Don't have an account? <a href="register.html">Create one</a></p>
+        </div>
+
+        <div style="margin-top: var(--sp-6); padding: var(--sp-4); background: var(--clr-surface); border-radius: var(--radius-lg); border: 1px solid var(--clr-border);">
+          <p style="font-size: var(--fs-xs); color: var(--clr-text-muted); margin-bottom: var(--sp-2);">Demo credentials:</p>
+          <p style="font-size: var(--fs-sm); color: var(--clr-text-secondary);">
+            <strong>Email:</strong> alex@example.com<br>
+            <strong>Password:</strong> password123
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
